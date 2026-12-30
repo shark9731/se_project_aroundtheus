@@ -54,9 +54,28 @@
     </div>
   </div>
 
+
+  <!-- card modal -->
+  <div class="modal" id="card-add-modal">
+    <div class="modal__container">
+      <button class="modal__close" id="card-modal-close-button" type="button"></button>
+      <p class="modal__heading">New Place</p>
+      <form class="modal__form">
+        <input class="modal__formtitle" type="text" name="title" placeholder="Title" id="card-title-input" required>
+        <img src="./images/Line_2.svg" alt="Line" class="modal__form-line">
+        <input class="modal__formdescription" type="text" name="description" placeholder="Image URL" id="card-url-input"
+          required>
+        <img src="./images/Line_2.svg" alt="Line" class="modal__form-line">
+        <button class="modal__button">Save
+        </button>
+      </form>
+    </div>
+  </div>
+
   <template id="card-template">
     <li class="card">
       <img src="" alt="" class="card__image" />
+      <img src="./images/Delete-Button.svg" alt="Delete button" class="card__delete" />
       <div class="card__description">
         <h2 class="card__title"></h2>
         <button class="card__like-button"></button>
@@ -64,7 +83,17 @@
     </li>
   </template>
 
-  <script src="./scripts/index.js"></script>
+  <!-- preview image modal -->
+  <div class="modal__preview">
+    <div class="modal__preview_container">
+      <button class="modal__preview_btn"></button>
+      <img src="" alt="" class="modal__preview-image" id="preview-image">
+      <input class="modal__preview-place" type="text" disabled>
+    </div>
+  </div>
+
+  <script src=" ./scripts/index.js">
+  </script>
 </body>
 
 </html>

@@ -32,31 +32,98 @@ const initialCards = [
 
 const profileEditBtn = document.querySelector('#edit-profile-button');
 const profileEditModal = document.querySelector('#profile-edit-modal');
+const cardAddModal = document.querySelector('#card-add-modal');
 const modalCloseBtn = profileEditModal.querySelector('#modal-close-button');
+const cardModalCloseBtn = cardAddModal.querySelector('#card-modal-close-button');
 const profileTitle = document.querySelector('.profile__title');
 const profileDescription = document.querySelector('.profile__description');
 const profileEditTitleInput = document.querySelector('#profile-title-input');
 const profileEditDescriptionInput = document.querySelector('#profile-description-input');
 const profileEditForm = profileEditModal.querySelector('.modal__form');
+const addcardForm = cardAddModal.querySelector('.modal__form');
 const cardListEl = document.querySelector('.cards__list');
 const cardTemplate = document.querySelector('#card-template').content.firstElementChild;
+const addNewCardButton = document.querySelector('.profile__add-button');
+const cardTitleInput = cardAddModal.querySelector('.modal__formtitle');
+const cardUrlInput = cardAddModal.querySelector('.modal__formdescription');
+
+
+
 
 /********************************
  *        Functions                  *
 ********************************/
-function closePopup() {
-  profileEditModal.classList.remove('modal_opened');
+function closePopup(modal) {
+  modal.classList.remove('modal_opened');
+  modal.classList.remove('modal__preview_opened');
 }
+
+function openPopup(modal) {
+  profileEditTitleInput.value = profileTitle.textContent;
+  profileEditDescriptionInput.value = profileDescription.textContent;
+  modal.classList.add('modal_opened');
+}
+
 
 function getCardElement(cardData) {
   const cardElement = cardTemplate.cloneNode(true);
   const cardImageEl = cardElement.querySelector('.card__image');
   const cardTitleEl = cardElement.querySelector('.card__title');
+  const likeButtons = cardElement.querySelector('.card__like-button');
+  const cardDeleteBtn = cardElement.querySelector('.card__delete');
+  const imagePreviewModal = document.querySelector('.modal__preview');
+  const imagePreviewCloseBtn = imagePreviewModal.querySelector('.modal__preview_btn');
+  const previewImage = imagePreviewModal.querySelector(
+    '.modal__preview-image'
+  );
+  const previewPlaceInput = imagePreviewModal.querySelector('.modal__preview-place');
+
+  cardDeleteBtn.addEventListener('click', () => cardElement.remove());
+
+  //FIND DELETE BUTTON
+  //ADD LISTENER
+  // cardElement.remove()
+
+
+  //add click listener to the cardImageEl
+  //openModal with previewImageModal (add it to html)
+
+
+  likeButtons.addEventListener('click', () => {
+    likeButtons.classList.toggle('card__like-button_active')
+  });
+
   cardImageEl.src = cardData.link;
   cardImageEl.alt = cardData.name;
   cardTitleEl.textContent = cardData.name;
+
+  cardImageEl.addEventListener('click', () => {
+    openImagePreview(cardData);
+  });
+
+
+  function openImagePreview(cardData) {
+    previewImage.src = cardData.link;
+    previewImage.alt = cardData.name;
+    previewPlaceInput.value = cardData.name;
+
+    imagePreviewModal.classList.add('modal__preview_opened');
+  }
+
+  imagePreviewCloseBtn.addEventListener('click', () => {
+    closePopup(imagePreviewModal);
+  });
+
   return cardElement;
+
 }
+
+function renderCard(cardData, cardListEl) {
+  const cardElement = getCardElement(cardData);
+  cardListEl.prepend(cardElement);
+}
+
+
 
 /********************************
  *        Event Handlers                  *
@@ -65,25 +132,35 @@ function handleProfileFormSubmit(e) {
   e.preventDefault();
   profileTitle.textContent = profileEditTitleInput.value;
   profileDescription.textContent = profileEditDescriptionInput.value;
-  closePopup();
+  closePopup(profileEditModal);
 }
+
+function handleAddCardFormSubmit(e) {
+  e.preventDefault();
+  const name = cardTitleInput.value;
+  const link = cardUrlInput.value;
+  renderCard({ name, link }, cardListEl);
+  closePopup(cardAddModal);
+}
+
 
 /********************************
  *        Event Listeners                  *
 ********************************/
 
-profileEditBtn.addEventListener('click', () => {
-  profileEditTitleInput.value = profileTitle.textContent;
-  profileEditDescriptionInput.value = profileDescription.textContent;
-  profileEditModal.classList.add('modal_opened')
-});
+profileEditBtn.addEventListener('click', () => openPopup(profileEditModal));
 
-modalCloseBtn.addEventListener('click', closePopup);
+modalCloseBtn.addEventListener('click', () => closePopup(profileEditModal));
 
 profileEditForm.addEventListener('submit', handleProfileFormSubmit);
+addcardForm.addEventListener('submit', handleAddCardFormSubmit);
+
+addNewCardButton.addEventListener('click', () => openPopup(cardAddModal));
+cardModalCloseBtn.addEventListener('click', () => closePopup(cardAddModal));
+
 
 
 initialCards.forEach((cardData) => {
-  const cardElement = getCardElement(cardData);
-  cardListEl.prepend(cardElement);
+  renderCard(cardData, cardListEl);
 });
+
