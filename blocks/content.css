@@ -11,8 +11,9 @@
     "title title button"
     "title title ."
     "description description .";
-  grid-template-columns: minmax(auto, 230px) auto;
+  grid-template-columns: minmax(auto, 373px) auto;
 }
+
 .profile__edit-button {
   background: transparent url(../images/Edit-Button.svg) center no-repeat;
   color: #fff;
@@ -26,6 +27,7 @@
 .profile__edit-button:hover {
   opacity: 60%;
 }
+
 .profile__add-button {
   background: transparent url(../images/Add-Button.svg) center no-repeat;
   color: #fff;
@@ -43,6 +45,7 @@
 .profile__title {
   font-weight: 500;
   line-height: 48px;
+  font-size: 42px;
   grid-area: title;
   margin: 0;
   width: fit-content;
@@ -64,17 +67,20 @@
   background-position: center;
   margin-right: 24px;
 }
+
 @media screen and (max-width: 1110px) {
   .profile__add-button {
     width: 50px;
     border: solid;
   }
 }
+
 @media screen and (max-width: 980px) {
   .profile {
     flex-direction: column;
     height: 286px;
   }
+
   .profile__info {
     display: flex;
     flex-wrap: wrap;
@@ -85,33 +91,38 @@
     width: 282px;
     height: 50px;
   }
+
   .profile__edit-button {
     height: 18px;
     width: 18px;
     border-style: solid;
     margin-left: 10px;
   }
+
   .profile__add-button {
     width: 282px;
     margin: auto;
-    background: transparent url(../images/Add-mobile-Button.svg) center
-      no-repeat;
+    background: transparent url(../images/Add-mobile-Button.svg) center no-repeat;
     margin: 20px 0 0;
   }
+
   .profile__title {
     font-size: 22px;
     line-height: 100%;
   }
+
   .profile__description {
     width: 282px;
     text-align: center;
     font-size: 14px;
     padding: 16px 8px;
   }
+
   .profile__image {
     margin: 0;
   }
 }
+
 @media screen and (max-width: 716px) {
   .profile {
     padding-top: 42px;

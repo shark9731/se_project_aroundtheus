@@ -2,8 +2,8 @@
   font-family: InterDisplay, Arial, Helvetica, sans-serif;
   background-color: black;
   color: white;
-  margin-left: 200px;
-  margin-right: 200px;
+  margin: 0 auto;
+  max-width: 880px;
 }
 
 @media screen and (max-width: 716px) {

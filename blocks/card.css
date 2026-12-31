@@ -10,8 +10,8 @@
 .card {
   display: flex;
   flex-direction: column;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
+  border-radius: 10px;
+  overflow: hidden;
   list-style-type: none;
   position: relative;
 }
