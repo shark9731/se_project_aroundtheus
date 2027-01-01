@@ -141,6 +141,7 @@ function handleAddCardFormSubmit(e) {
   const link = cardUrlInput.value;
   renderCard({ name, link }, cardListEl);
   closePopup(cardAddModal);
+  addcardForm.reset()
 }
 
 

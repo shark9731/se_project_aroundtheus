@@ -20,5 +20,6 @@
   .footer__copyright {
     height: 14px;
     margin-top: 48px;
+    width: unset;
   }
 }

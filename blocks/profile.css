@@ -49,6 +49,10 @@
   grid-area: title;
   margin: 0;
   width: fit-content;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 100%;
 }
 
 .profile__description {
@@ -57,6 +61,10 @@
   font-weight: 400;
   grid-area: description;
   margin: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 100%;
 }
 
 .profile__image {
@@ -68,12 +76,6 @@
   margin-right: 24px;
 }
 
-@media screen and (max-width: 1110px) {
-  .profile__add-button {
-    width: 50px;
-    border: solid;
-  }
-}
 
 @media screen and (max-width: 980px) {
   .profile {
@@ -109,6 +111,7 @@
   .profile__title {
     font-size: 22px;
     line-height: 100%;
+    max-width: 200px;
   }
 
   .profile__description {

@@ -5,10 +5,12 @@
   position: relative;
   margin: 45px auto 0;
 }
+
 .header__pic {
   height: 33px;
   width: 173px;
 }
+
 @media screen and (min-width: 1280px) {
   .header {
     width: 880px;
@@ -21,12 +23,14 @@
     margin-right: 0;
   }
 }
+
 @media screen and (max-width: 716px) {
   .header {
     margin-top: 28px;
-    width: 320px;
     height: 56px;
+    padding-left: 20px;
   }
+
   .header__pic {
     width: 126px;
     height: 24px;
